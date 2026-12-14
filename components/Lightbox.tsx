@@ -11,7 +11,7 @@ import {
   MagnifyingGlassPlus,
   X,
 } from '@phosphor-icons/react'
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState, useLayoutEffect } from 'react'
 import { createPortal } from 'react-dom'
 import { imgDims } from '../data/content'
 import { useI18n } from '../i18n'
@@ -20,6 +20,7 @@ import { cn } from '../lib/utils'
 
 export interface LightboxItem {
   images: string[]
+  source?: HTMLImageElement
   title?: string
   subtitle?: string
   desc?: string
@@ -33,6 +34,9 @@ export interface LightboxItem {
 export function Lightbox({ item, onClose }: { item: LightboxItem; onClose: () => void }) {
   const { t, dir } = useI18n()
   const [index, setIndex] = useState(item.startIndex ?? 0)
+  const imageRef = useRef<HTMLImageElement>(null)
+  const touch = useRef<{ x: number; y: number } | null>(null)
+  const [travel, setTravel] = useState(0)
   const count = item.images.length
   const multiple = count > 1
 
@@ -44,6 +48,23 @@ export function Lightbox({ item, onClose }: { item: LightboxItem; onClose: () =>
   const rootRef = useRef<HTMLDivElement>(null)
   const drag = useRef<{ x: number; y: number; ox: number; oy: number } | null>(null)
   const zoomed = zoom > 1
+
+  useLayoutEffect(() => {
+    if (!item.source || item.startIndex || matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const image = imageRef.current
+    if (!image) return
+    const from = item.source.getBoundingClientRect()
+    const to = image.getBoundingClientRect()
+    if (!to.width || !to.height) return
+    const x = from.left + from.width / 2 - to.left - to.width / 2
+    const y = from.top + from.height / 2 - to.top - to.height / 2
+    const scale = Math.min(from.width / to.width, from.height / to.height)
+    const anim = image.animate([
+      { transform: 'translate(' + x + 'px,' + y + 'px) scale(' + scale + ')', borderRadius: '16px' },
+      { transform: 'none', borderRadius: '4px' },
+    ], { duration: 450, easing: 'cubic-bezier(.2,.78,.2,1)' })
+    return () => anim.cancel()
+  }, [item])
 
   const resetZoom = useCallback(() => {
     setZoom(1)
@@ -60,10 +81,11 @@ export function Lightbox({ item, onClose }: { item: LightboxItem; onClose: () =>
 
   const go = useCallback(
     (delta: number) => {
+      setTravel((dir === "rtl" ? -1 : 1) * Math.sign(delta) * 38)
       setIndex((i) => (i + delta + count) % count)
       resetZoom()
     },
-    [count, resetZoom],
+    [count, resetZoom, dir],
   )
 
   const toggleFullscreen = useCallback(() => {
@@ -117,7 +139,7 @@ export function Lightbox({ item, onClose }: { item: LightboxItem; onClose: () =>
   return createPortal(
     <motion.div
       ref={rootRef}
-      className="fixed inset-0 z-[90] flex flex-col bg-ink/90"
+      className="viewer fixed inset-0 z-[90] flex flex-col bg-ink/90"
       style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
@@ -166,7 +188,21 @@ export function Lightbox({ item, onClose }: { item: LightboxItem; onClose: () =>
       </div>
 
       {/* Stage */}
-      <div className="relative z-10 flex min-h-0 flex-1 items-center justify-center overflow-hidden px-4 sm:px-16">
+      <div
+        style={{touchAction: zoomed ? 'none' : 'pan-y pinch-zoom'}}
+        onTouchStart={e => {
+          touch.current = !zoomed && multiple && e.touches.length === 1
+            ? {x:e.touches[0].clientX, y:e.touches[0].clientY} : null
+        }}
+        onTouchCancel={() => {touch.current = null}}
+        onTouchEnd={e => {
+          if (!touch.current || zoomed) return
+          const dx = e.changedTouches[0].clientX - touch.current.x
+          const dy = e.changedTouches[0].clientY - touch.current.y
+          touch.current = null
+          if (Math.abs(dx) > 45 && Math.abs(dx) > 1.5 * Math.abs(dy)) go(Math.sign(dx) * (dir === 'rtl' ? 1 : -1))
+        }}
+        className="relative z-10 flex min-h-0 flex-1 items-center justify-center overflow-hidden px-4 sm:px-16">
         {multiple && (
           <NavArrow side="start" dir={dir} label={t.work.prev} onClick={() => go(-1)} />
         )}
@@ -178,8 +214,8 @@ export function Lightbox({ item, onClose }: { item: LightboxItem; onClose: () =>
          */}
         <motion.div
           key={item.images[index]}
-          initial={{ opacity: 0, scale: 0.97 }}
-          animate={{ opacity: 1, scale: 1 }}
+          initial={{ opacity: 0, x: travel }}
+          animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.35, ease: EASE }}
           className={cn(
             'flex h-full min-h-0 w-full select-none items-center justify-center',
@@ -208,6 +244,7 @@ export function Lightbox({ item, onClose }: { item: LightboxItem; onClose: () =>
             style={{ transform: `translate(${offset.x}px, ${offset.y}px) scale(${zoom})` }}
           >
             <Image
+              ref={imageRef}
               src={item.images[index]}
               alt={item.title ?? ''}
               width={imgDims(item.images[index]).width}
@@ -226,7 +263,7 @@ export function Lightbox({ item, onClose }: { item: LightboxItem; onClose: () =>
       {/* Caption + thumbs — above stage, Safari-safe taps */}
       <div
         hidden={zoomed}
-        className="relative z-20 max-h-[42dvh] shrink-0 overflow-y-auto overscroll-contain bg-ink/95 px-5 pb-5 pt-4 backdrop-blur-md sm:max-h-[34dvh] sm:px-8 sm:pb-6 sm:pt-5"
+        className="relative z-20 max-h-[42dvh] shrink-0 overflow-y-auto overscroll-contain rounded-t-[24px] bg-ink/95 px-5 pb-5 pt-4 backdrop-blur-md sm:max-h-[34dvh] sm:px-8 sm:pb-6 sm:pt-5"
       >
         <div className="mx-auto max-w-3xl text-center">
           {item.subtitle && <p className="eyebrow mb-2 text-balance text-accent-soft">{item.subtitle}</p>}
@@ -252,9 +289,9 @@ export function Lightbox({ item, onClose }: { item: LightboxItem; onClose: () =>
                     role="option"
                     aria-selected={active}
                     aria-label={`${i + 1}`}
-                    onClick={() => setIndex(i)}
+                    onClick={() => go(i - index)}
                     className={cn(
-                      'pressable relative h-14 w-14 shrink-0 touch-manipulation overflow-hidden rounded-sm border transition-[border-color,opacity] duration-200',
+                      'pressable relative h-14 w-14 shrink-0 touch-manipulation overflow-hidden rounded-xl border transition-[border-color,opacity] duration-200',
                       active ? 'border-accent-soft opacity-100' : 'border-cream/20 opacity-55',
                     )}
                     >

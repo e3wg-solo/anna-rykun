@@ -198,6 +198,7 @@ export const ar: Dict = {
     },
     open: 'افتح',
     close: 'إغلاق',
+    of: 'من',
     prev: 'السابق',
     next: 'التالي',
     zoomIn: 'تكبير',

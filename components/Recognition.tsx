@@ -47,7 +47,7 @@ export function Recognition() {
               viewport={viewportOnce}
               transition={{ duration: 0.7, ease: EASE, delay: (i % 3) * 0.06 }}
               className={cn(
-                'group flex flex-col overflow-hidden rounded-lg border border-line bg-paper-2 shadow-diffuse transition-transform duration-500 hover:-translate-y-1',
+                'group flex flex-col overflow-hidden soft-panel border border-line bg-paper-2 shadow-diffuse transition-transform duration-500 hover:-translate-y-1',
                 SPANS[c.slug],
               )}
             >

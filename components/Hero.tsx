@@ -1,6 +1,6 @@
 'use client'
 
-import { motion, useReducedMotion } from 'framer-motion'
+import { motion, useReducedMotion, useMotionValue, useSpring } from 'framer-motion'
 import { ArrowRight, ArrowDown } from '@phosphor-icons/react'
 import { useI18n } from '../i18n'
 import { PORTRAIT } from '../data/content'
@@ -11,6 +11,10 @@ export function Hero() {
   const { t } = useI18n()
   const reduce = useReducedMotion()
 
+  const tx = useMotionValue(0)
+  const ty = useMotionValue(0)
+  const rotateX = useSpring(ty, { stiffness: 170, damping: 25 })
+  const rotateY = useSpring(tx, { stiffness: 170, damping: 25 })
   const parent = {
     hidden: {},
     show: { transition: { staggerChildren: 0.1, delayChildren: 0.08 } },
@@ -86,13 +90,15 @@ export function Hero() {
             {/* Stats — clean row, tabular nums */}
             <motion.ul
               variants={child}
-              className="mt-10 grid grid-cols-3 gap-3 border-t border-line pt-6 sm:max-w-md"
+              className="hero-stats mt-10 grid grid-cols-3 gap-3 sm:max-w-md"
             >
-              {t.hero.stats.map((s) => (
-                <li key={s.label} className="min-w-0">
+              {t.hero.stats.map((s, i) => (
+                <motion.li key={s.label} className="min-w-0"
+                  initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.42, delay: 0.36 + i * 0.065, ease: EASE }}>
                   <p className="font-mono-ui text-xl tracking-tight text-ink sm:text-2xl">{s.value}</p>
                   <p className="mt-1 text-[0.7rem] leading-snug text-ink-soft sm:text-xs">{s.label}</p>
-                </li>
+                </motion.li>
               ))}
             </motion.ul>
           </motion.div>
@@ -105,7 +111,17 @@ export function Hero() {
             className="min-w-0"
           >
             <div className="mx-auto w-full max-w-[20rem] sm:max-w-[24rem] lg:ms-auto lg:me-0 lg:max-w-none">
-              <div className="rounded-[1.75rem] bg-paper-2 p-2 shadow-frame sm:rounded-[2rem] sm:p-2.5">
+              <motion.div
+                className="portrait-frame rounded-[1.75rem] bg-paper-2 p-2 shadow-frame sm:rounded-[2rem] sm:p-2.5"
+                style={{ transformPerspective: 1200, rotateX, rotateY }}
+                onPointerMove={(e) => {
+                  if (reduce || e.pointerType !== 'mouse') return
+                  const r = e.currentTarget.getBoundingClientRect()
+                  tx.set(4 * ((e.clientX - r.left) / r.width - 0.5))
+                  ty.set(-4 * ((e.clientY - r.top) / r.height - 0.5))
+                }}
+                onPointerLeave={() => { tx.set(0); ty.set(0) }}
+              >
                 <div className="overflow-hidden rounded-[1.25rem] sm:rounded-[1.375rem]">
                   <img
                     src={PORTRAIT}
@@ -115,7 +131,7 @@ export function Hero() {
                     className="img-outline aspect-[4/5] w-full object-cover"
                   />
                 </div>
-              </div>
+              </motion.div>
 
               <div className="mt-4 flex items-center justify-between gap-4">
                 <p className="max-w-[28ch] text-pretty text-sm leading-relaxed text-ink-soft">

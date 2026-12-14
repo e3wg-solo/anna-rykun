@@ -1,5 +1,6 @@
 'use client'
 
+import { MotionConfig } from 'framer-motion'
 import { createContext, useContext, useEffect, useMemo, useState } from 'react'
 import type { ReactNode } from 'react'
 import { en } from './en'
@@ -64,7 +65,7 @@ export function I18nProvider({ children }: { children: ReactNode }) {
   }, [lang, dir])
 
   const value = useMemo<I18nValue>(() => ({ lang, dir, t, setLang }), [lang, dir, t])
-  return <I18nContext.Provider value={value}>{children}</I18nContext.Provider>
+  return <I18nContext.Provider value={value}><MotionConfig reducedMotion="user">{children}</MotionConfig></I18nContext.Provider>
 }
 
 // eslint-disable-next-line react-refresh/only-export-components

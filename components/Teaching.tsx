@@ -32,7 +32,7 @@ export function Teaching() {
 
         {/* Stats */}
         <Reveal className="mt-12">
-          <div className="grid grid-cols-2 gap-px overflow-hidden rounded-sm border border-line bg-line md:grid-cols-4">
+          <div className="grid grid-cols-2 gap-px overflow-hidden soft-panel border border-line bg-line md:grid-cols-4">
             {t.teaching.stats.map((s) => (
               <div key={s.label} className="bg-paper p-6 sm:p-7">
                 <div className="font-display text-4xl tracking-tight text-ink sm:text-5xl">{s.value}</div>
@@ -57,7 +57,7 @@ export function Teaching() {
             whileInView="show"
             viewport={viewportOnce}
             variants={{ hidden: {}, show: { transition: { staggerChildren: 0.06 } } }}
-            className="-mx-5 flex snap-x gap-4 overflow-x-auto px-5 pb-4 sm:-mx-8 sm:px-8 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+            className="-mx-5 flex snap-x snap-mandatory scroll-px-5 sm:scroll-px-8 gap-4 overflow-x-auto px-5 pb-4 sm:-mx-8 sm:px-8 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
           >
             {STUDENTS.map((src, i) => (
               <motion.button
@@ -68,7 +68,7 @@ export function Teaching() {
                   hidden: { opacity: 0, y: 24 },
                   show: { opacity: 1, y: 0, transition: { duration: 0.6, ease: EASE } },
                 }}
-                className="group relative shrink-0 snap-start overflow-hidden rounded-sm border border-line bg-paper"
+                className="group relative shrink-0 snap-start overflow-hidden soft-panel border border-line bg-paper"
               >
                 <img
                   src={src}

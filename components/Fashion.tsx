@@ -42,7 +42,7 @@ export function Fashion() {
             </header>
 
             <div className="lg:col-span-5 lg:pt-16">
-              <div className="rounded-sm bg-paper/85 p-6 shadow-diffuse backdrop-blur-sm sm:p-8">
+              <div className="soft-panel bg-paper/85 p-6 shadow-diffuse backdrop-blur-sm sm:p-8">
                 <div className="space-y-4 text-pretty text-base leading-[1.68] text-ink-soft sm:text-lg">
                   <p>{f.intro[0]}</p>
                   <p className="border-s-2 border-accent bg-paper-2 py-4 pe-4 ps-5 font-medium text-ink">
@@ -154,7 +154,7 @@ function CaseImage({
       href={href}
       aria-label={title}
       className={cn(
-        'group relative flex min-h-72 items-center justify-center overflow-hidden bg-paper-2 p-2 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent sm:p-4',
+        'case-frame group relative flex min-h-72 items-center justify-center overflow-hidden bg-paper-2 p-2 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent sm:p-4',
         className,
       )}
     >

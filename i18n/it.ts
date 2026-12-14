@@ -202,6 +202,7 @@ export const it: Dict = {
     },
     open: 'Apri',
     close: 'Chiudi',
+    of: 'di',
     prev: 'Precedente',
     next: 'Successiva',
     zoomIn: 'Ingrandisci',

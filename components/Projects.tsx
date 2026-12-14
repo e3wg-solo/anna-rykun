@@ -28,7 +28,7 @@ export function Projects() {
           </h3>
           <p className="mt-5 max-w-[52ch] text-pretty leading-relaxed text-ink-soft">{p.eta.body}</p>
 
-          <ul className="mt-8 grid gap-px overflow-hidden rounded-sm border border-line bg-line sm:grid-cols-3">
+          <ul className="mt-8 grid gap-px overflow-hidden soft-panel border border-line bg-line sm:grid-cols-3">
             {p.eta.bullets.map((b, i) => (
               <li key={b} className="flex flex-col gap-2 bg-paper-2 p-4">
                 <span className="font-mono-ui text-xs text-accent">{`0${i + 1}`}</span>
@@ -49,7 +49,7 @@ export function Projects() {
               onClick={() =>
                 setActive({ images: [...ETA_DESKTOP, ...ETA_MOBILE], title: p.eta.name, subtitle: p.eta.tagline })
               }
-              className="group block w-full overflow-hidden rounded-xl border border-line bg-paper-2 text-start shadow-frame"
+              className="group block w-full overflow-hidden soft-panel border border-line bg-paper-2 text-start shadow-frame"
             >
               <div className="flex items-center gap-1.5 border-b border-line px-4 py-3">
                 <span className="h-2.5 w-2.5 rounded-full bg-line-strong" />
@@ -104,7 +104,7 @@ export function Projects() {
       </Reveal>
 
       {/* Tour + Exhibitions */}
-      <div className="mt-16 grid gap-px overflow-hidden rounded-sm border border-line bg-line md:grid-cols-2">
+      <div className="mt-16 grid gap-px overflow-hidden soft-panel border border-line bg-line md:grid-cols-2">
         <Reveal className="bg-paper p-8 sm:p-10">
           <p className="eyebrow text-ink-faint">{p.tour.year}</p>
           <h3 className="mt-3 font-display text-2xl tracking-tight text-ink sm:text-3xl">{p.tour.name}</h3>

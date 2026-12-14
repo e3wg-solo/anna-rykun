@@ -15,6 +15,21 @@ export function Nav() {
   const { t } = useI18n()
   const { scrollYProgress } = useScroll()
   const [scrolled, setScrolled] = useState(false)
+  const [section, setSection] = useState('')
+  useEffect(() => {
+    const observer = new IntersectionObserver((entries) => {
+      for (const e of entries) {
+        const id = e.target.id
+        if (e.isIntersecting) setSection(id)
+        else setSection(current => current === id ? '' : current)
+      }
+    }, { rootMargin: '-15% 0px -65% 0px' })
+    for (const id of LINK_IDS) {
+      const target = document.getElementById(id)
+      if (target) observer.observe(target)
+    }
+    return () => observer.disconnect()
+  }, [])
   const [open, setOpen] = useState(false)
 
   useMotionValueEvent(scrollYProgress, 'change', (v) => {
@@ -64,9 +79,11 @@ export function Nav() {
                 key={id}
                 type="button"
                 onClick={() => go(id)}
-                className="link-underline rounded-full px-3 py-2 text-sm text-ink-soft transition-colors hover:text-ink"
+                aria-current={section === id ? "location" : undefined}
+                className="nav-link relative rounded-full px-3 py-2 text-sm text-ink-soft transition-colors hover:text-ink"
               >
                 {t.nav[id]}
+                {section === id && <motion.span layoutId="nav-location" className="absolute inset-x-3 bottom-0 h-[2px] rounded-full bg-accent" transition={{ type: "spring", duration: 0.36, bounce: 0 }} />}
               </button>
             ))}
           </div>

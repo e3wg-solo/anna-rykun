@@ -200,6 +200,7 @@ export const en: Dict = {
     },
     open: 'Open',
     close: 'Close',
+    of: 'of',
     prev: 'Previous',
     next: 'Next',
     zoomIn: 'Zoom in',
@@ -447,6 +448,7 @@ export type Dict = {
     items: Record<string, { title: string; desc: string; details?: string[] }>
     open: string
     close: string
+    of: string
     prev: string
     next: string
     zoomIn: string

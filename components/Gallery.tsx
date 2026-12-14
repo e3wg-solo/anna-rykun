@@ -2,12 +2,12 @@
 
 import Image from 'next/image'
 import { AnimatePresence, motion } from 'framer-motion'
-import { ArrowUpRight, Stack } from '@phosphor-icons/react'
-import { useMemo, useState } from 'react'
+import { ArrowLeft, ArrowRight, ArrowUpRight, Stack } from '@phosphor-icons/react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { useI18n } from '../i18n'
 import type { Dict } from '../i18n/en'
 import { MEDIA_FILTERS, WORK_GROUPS, WORKS, imgDims } from '../data/content'
-import type { Medium, WorkItem } from '../data/content'
+import type { Medium, WorkGroup, WorkItem } from '../data/content'
 import { EASE, SPRING } from '../lib/motion'
 import { cn } from '../lib/utils'
 import { SectionHeading } from './ui/SectionHeading'
@@ -44,10 +44,11 @@ export function Gallery() {
     items: filter === 'all' ? group.items : group.items.filter((work) => work.medium === filter),
   })).filter((group) => group.items.length > 0)
 
-  function openWork(work: WorkItem) {
+  function openWork(work: WorkItem, source: HTMLImageElement) {
     const meta = t.work.items[work.slug]
     setActive({
       images: work.images,
+      source,
       title: meta?.title,
       subtitle: workSubtitle(work, t),
       desc: meta?.desc,
@@ -67,7 +68,7 @@ export function Gallery() {
           className="max-w-3xl"
         />
 
-        <div className="mt-10 flex flex-wrap gap-2 lg:mt-12">
+        <div className="work-filters mt-10 flex flex-wrap gap-2 lg:mt-12">
           {MEDIA_FILTERS.map((medium) => {
             if (!counts[medium]) return null
             const isActive = filter === medium
@@ -75,14 +76,15 @@ export function Gallery() {
               <button
                 key={medium}
                 type="button"
+                aria-pressed={isActive}
                 onClick={() => setFilter(medium)}
-                className="relative rounded-full px-4 py-2 text-sm transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                className="pressable relative min-h-11 rounded-full px-4 py-2 text-sm transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
               >
                 {isActive && (
                   <motion.span
                     layoutId="work-filter"
                     className="absolute inset-0 rounded-full bg-ink"
-                    transition={SPRING}
+                    transition={{ ...SPRING, stiffness: 430, damping: 35 }}
                   />
                 )}
                 <span className={cn('relative z-10 flex items-center gap-1.5', isActive ? 'text-cream' : 'text-ink-soft hover:text-ink')}>
@@ -98,7 +100,7 @@ export function Gallery() {
 
         <motion.div
           key={filter}
-          className="mt-14 space-y-20 sm:mt-20 sm:space-y-28"
+          className="mt-10 space-y-6 sm:mt-16 sm:space-y-12"
           initial="hidden"
           animate="show"
           variants={{ hidden: {}, show: { transition: { staggerChildren: 0.08 } } }}
@@ -126,17 +128,7 @@ export function Gallery() {
                   </p>
                 </div>
 
-                <div className="mt-8 grid grid-cols-1 gap-x-6 gap-y-12 md:grid-cols-2 md:gap-y-16">
-                  {group.items.map((work, index) => (
-                    <WorkCard
-                      key={work.slug}
-                      work={work}
-                      index={index}
-                      isLastOdd={group.items.length % 2 === 1 && index === group.items.length - 1}
-                      onOpen={() => openWork(work)}
-                    />
-                  ))}
-                </div>
+                <WorkCarousel group={group} onOpen={openWork} />
               </motion.section>
             )
           })}
@@ -150,60 +142,181 @@ export function Gallery() {
   )
 }
 
+function WorkCarousel({ group, onOpen }: {
+  group: WorkGroup
+  onOpen: (work: WorkItem, source: HTMLImageElement) => void
+}) {
+  const { t, dir } = useI18n()
+  const rail = useRef<HTMLDivElement>(null)
+  const [first, setFirst] = useState(0)
+  const [slots, setSlots] = useState(1)
+  const total = group.items.length
+  const lastStart = Math.max(0, total - slots)
+  const start = Math.min(first, lastStart)
+  const end = Math.min(total, start + slots)
+  const id = 'works-' + group.key
+  const number = new Intl.NumberFormat(t.code)
+  const range = number.format(start + 1) + (end > start + 1 ? '–' + number.format(end) : '')
+
+  // Measure the real distance between cards, including the gap, in either direction.
+  function stride(node: HTMLElement) {
+    if (node.children.length < 2) return 0
+    const [a, b] = node.children
+    return Math.abs(a.getBoundingClientRect().left - b.getBoundingClientRect().left)
+  }
+
+  useEffect(() => {
+    const node = rail.current
+    if (!node) return
+    let step = 0
+    const update = () => {
+      setFirst(step ? Math.round(Math.abs(node.scrollLeft) / step) : 0)
+    }
+    const measure = () => {
+      step = stride(node)
+      const visible = node.children[0].getBoundingClientRect().width <= node.clientWidth / 2 ? 2 : 1
+      setSlots(visible)
+      update()
+    }
+    const observer = new ResizeObserver(measure)
+    observer.observe(node)
+    observer.observe(node.children[0])
+    node.addEventListener('scroll', update, { passive: true })
+    measure()
+    return () => {
+      observer.disconnect()
+      node.removeEventListener('scroll', update)
+    }
+  }, [dir])
+
+  function go(index: number) {
+    const node = rail.current
+    if (!node) return
+    const target = Math.max(0, Math.min(index, lastStart))
+    node.scrollTo({ left: (dir === 'rtl' ? -1 : 1) * target * stride(node) })
+  }
+
+  return (
+    <div
+      className="work-carousel"
+      role="group"
+      aria-labelledby={`work-group-${group.key}`}
+      onKeyDown={e => {
+        if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || !lastStart) return
+        const forward = dir === 'rtl' ? 'ArrowLeft' : 'ArrowRight'
+        let next
+        if (e.key === 'Home') next = 0
+        else if (e.key === 'End') next = lastStart
+        else if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') next = start + (e.key === forward ? 1 : -1)
+        else return
+        e.preventDefault()
+        if (rail.current?.contains(e.target as Node)) {
+          const focused = (e.target as HTMLElement).closest('article')
+          if (!focused) return
+          const index = Array.from(rail.current.children).indexOf(focused)
+          const dest = e.key === 'Home' ? 0 : e.key === 'End' ? total - 1 : index + (e.key === forward ? 1 : -1)
+          rail.current.children[dest]?.querySelector('button')?.focus({ preventScroll: true })
+          if (dest < start || dest >= end) go(dest < start ? dest : dest - slots + 1)
+        } else go(next)
+      }}
+    >
+      {total > 1 && (
+        <div className="rail-tools">
+          <span role="status" aria-atomic="true" className="rail-count font-mono-ui">
+            <bdi dir="ltr">{range}</bdi> {t.work.of} {number.format(total)}
+          </span>
+          <div className="rail-progress" aria-hidden="true">
+            {group.items.map((item, i) => (
+              <span key={item.slug} data-visible={i >= start && i < end} />
+            ))}
+          </div>
+          <div className="rail-buttons" hidden={!lastStart}>
+            <button type="button" aria-controls={id} aria-label={t.work.prev}
+              aria-disabled={start === 0} onClick={() => go(start - 1)} className="pressable">
+              <ArrowLeft size={19} className="rtl:rotate-180" />
+            </button>
+            <button type="button" aria-controls={id} aria-label={t.work.next}
+              aria-disabled={start === lastStart} onClick={() => go(start + 1)} className="pressable">
+              <ArrowRight size={19} className="rtl:rotate-180" />
+            </button>
+          </div>
+        </div>
+      )}
+      <div id={id} ref={rail} className="work-rail" tabIndex={-1}>
+        {group.items.map((work, i) => (
+          <WorkCard key={work.slug} work={work} index={i}
+            visible={i >= start && i < end}
+            onOpen={source => {
+              if (i < start || i >= end) go(i)
+              else onOpen(work, source)
+            }}
+          />
+        ))}
+      </div>
+    </div>
+  )
+}
+
 function WorkCard({
   work,
   index,
-  isLastOdd,
+  visible,
   onOpen,
 }: {
   work: WorkItem
   index: number
-  isLastOdd: boolean
-  onOpen: () => void
+  visible: boolean
+  onOpen: (source: HTMLImageElement) => void
 }) {
   const { t } = useI18n()
   const meta = t.work.items[work.slug]
   const dimensions = imgDims(work.images[0])
 
   return (
-    <article className={cn(isLastOdd && 'md:col-span-2 md:max-w-[68%] md:justify-self-center')}>
+    <motion.article
+      initial={{ opacity: 0, y: 16 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: '0px 0px 40px' }}
+      transition={{ duration: 0.55, ease: EASE, delay: (index % 2) * 0.06 }}
+      data-active={visible} className="work-slide">
       <button
         type="button"
-        onClick={onOpen}
-        className="group block w-full text-start focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+        onClick={e => onOpen(e.currentTarget.querySelector('img')!)}
+        tabIndex={visible ? 0 : -1}
+        className="work-card mx-auto group block w-full text-start focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
       >
-        <span className="relative flex min-h-64 w-full items-center justify-center overflow-hidden bg-paper-3 p-3 sm:p-5">
+        <span className="work-frame relative block w-full overflow-hidden">
           <Image
             src={work.images[0]}
             alt={meta?.title ?? work.slug}
             width={dimensions.width}
             height={dimensions.height}
-            sizes="(min-width: 768px) 50vw, 100vw"
-            className="img-outline max-h-[72dvh] h-auto w-full object-contain transition-transform duration-[900ms] ease-out group-hover:scale-[1.015]"
+            sizes="(min-width: 768px) 50vw, 90vw"
+            className="block h-auto w-full"
           />
 
           {work.images.length > 1 && (
-            <span className="absolute end-3 top-3 flex items-center gap-1 bg-ink/75 px-2.5 py-1 font-mono-ui text-xs text-cream backdrop-blur-sm">
+            <span className="absolute end-3 top-3 rounded-full flex items-center gap-1 bg-ink/75 px-2.5 py-1 font-mono-ui text-xs text-cream backdrop-blur-sm">
               <Stack size={13} weight="bold" />
               {work.images.length}
             </span>
           )}
 
-          <span className="absolute end-3 bottom-3 grid h-10 w-10 place-items-center rounded-full bg-cream text-ink opacity-0 shadow-diffuse transition-[opacity,transform] duration-300 group-hover:-translate-y-1 group-hover:opacity-100 max-lg:opacity-100">
+          <span className="work-arrow absolute end-3 bottom-3 grid h-10 w-10 place-items-center rounded-full bg-cream text-ink opacity-0 shadow-diffuse transition-[opacity,transform] duration-300 group-hover:-translate-y-1 group-hover:opacity-100 max-lg:opacity-100">
             <ArrowUpRight size={16} weight="bold" className="rtl:-scale-x-100" />
           </span>
         </span>
 
-        <span className="mt-4 flex items-start justify-between gap-4 border-t border-line pt-3">
+        <span className="work-label block">
           <span>
             <span className="block font-display text-xl leading-tight text-ink sm:text-2xl">{meta?.title}</span>
             <span className="mt-1 block text-sm text-ink-soft">
               {workSubtitle(work, t)}
             </span>
           </span>
-          <span className="font-mono-ui text-[0.65rem] text-ink-faint">{String(index + 1).padStart(2, '0')}</span>
+
         </span>
       </button>
-    </article>
+    </motion.article>
   )
 }
