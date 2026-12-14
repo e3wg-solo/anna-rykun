@@ -14,7 +14,8 @@ export interface WorkItem {
   slug: string
   images: string[]
   medium: Medium
-  size?: string
+  year?: number
+  sizeCm?: [number, number]
   featured?: boolean
 }
 
@@ -43,19 +44,26 @@ export const WORK_GROUPS: WorkGroup[] = [
         slug: 'eastern-fairy-tale',
         images: works['eastern-fairy-tale'],
         medium: 'oil',
-        size: '100 × 80 cm',
+        sizeCm: [100, 80],
         featured: true,
       },
       { slug: 'georgia', images: [works.georgia[1], works.georgia[2]], medium: 'oil', featured: true },
       { slug: 'camogli', images: [works.camogli[1]], medium: 'oil' },
-      { slug: 'florence', images: works.florence.slice(0, 3), medium: 'oil', size: '50 × 50 cm' },
+      { slug: 'florence', images: works.florence.slice(0, 3), medium: 'oil', sizeCm: [50, 50] },
       { slug: 'cranes', images: works.cranes.slice(0, 2), medium: 'acrylic' },
+      {
+        slug: 'turquoise-reverie',
+        images: works['turquoise-reverie'],
+        medium: 'oil',
+        year: 2026,
+        sizeCm: [75, 80],
+      },
     ],
   },
   {
     key: 'figurative',
     items: [
-      { slug: 'fast-furious', images: [works['fast-furious'][1]], medium: 'acrylic', size: '80 × 60 cm' },
+      { slug: 'fast-furious', images: [works['fast-furious'][1]], medium: 'acrylic', sizeCm: [80, 60] },
       { slug: 'kobe-bryant', images: works['kobe-bryant'], medium: 'digital' },
       { slug: 'moms-image', images: works['moms-image'], medium: 'mixed' },
     ],

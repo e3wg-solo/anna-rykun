@@ -5,6 +5,7 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { ArrowUpRight, Stack } from '@phosphor-icons/react'
 import { useMemo, useState } from 'react'
 import { useI18n } from '../i18n'
+import type { Dict } from '../i18n/en'
 import { MEDIA_FILTERS, WORK_GROUPS, WORKS, imgDims } from '../data/content'
 import type { Medium, WorkItem } from '../data/content'
 import { EASE, SPRING } from '../lib/motion'
@@ -14,6 +15,18 @@ import { Lightbox } from './Lightbox'
 import type { LightboxItem } from './Lightbox'
 
 type Filter = Medium | 'all'
+
+function workSubtitle(work: WorkItem, t: Dict) {
+  const parts = [t.work.mediumLabels[work.medium]]
+  if (work.year) parts.unshift(String(work.year))
+  if (work.sizeCm) {
+    const dimensions = work.sizeCm.join(' × ')
+    // Keep the measurements in the artist's order within Arabic text.
+    const size = t.dir === 'rtl' ? `\u2066${dimensions}\u2069` : dimensions
+    parts.push(`${size}\u00a0${t.work.cm}`)
+  }
+  return parts.join(' · ')
+}
 
 export function Gallery() {
   const { t } = useI18n()
@@ -33,12 +46,13 @@ export function Gallery() {
 
   function openWork(work: WorkItem) {
     const meta = t.work.items[work.slug]
-    const label = t.work.mediumLabels[work.medium]
     setActive({
       images: work.images,
       title: meta?.title,
-      subtitle: work.size ? `${label} · ${work.size}` : label,
+      subtitle: workSubtitle(work, t),
       desc: meta?.desc,
+      details: meta?.details,
+      detailsLabel: t.work.aboutPainting,
     })
   }
 
@@ -149,7 +163,6 @@ function WorkCard({
 }) {
   const { t } = useI18n()
   const meta = t.work.items[work.slug]
-  const label = t.work.mediumLabels[work.medium]
   const dimensions = imgDims(work.images[0])
 
   return (
@@ -185,8 +198,7 @@ function WorkCard({
           <span>
             <span className="block font-display text-xl leading-tight text-ink sm:text-2xl">{meta?.title}</span>
             <span className="mt-1 block text-sm text-ink-soft">
-              {label}
-              {work.size ? ` · ${work.size}` : ''}
+              {workSubtitle(work, t)}
             </span>
           </span>
           <span className="font-mono-ui text-[0.65rem] text-ink-faint">{String(index + 1).padStart(2, '0')}</span>

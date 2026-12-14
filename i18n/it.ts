@@ -150,6 +150,8 @@ export const it: Dict = {
       graphite: 'Grafite',
       digital: 'Digitale',
     },
+    cm: 'cm',
+    aboutPainting: 'Sul dipinto',
     mediumLabels: {
       oil: 'Olio su tela',
       acrylic: 'Acrilico',
@@ -174,6 +176,14 @@ export const it: Dict = {
     items: {
       florence: { title: 'Splendida Firenze', desc: 'Il Duomo che brilla nella foschia toscana — olio caldo su tela, 50 × 50 cm.' },
       'eastern-fairy-tale': { title: 'Fiaba orientale', desc: 'Olio su tela, 100 × 80 cm.' },
+      'turquoise-reverie': {
+        title: 'Sogno turchese',
+        desc: 'Una veduta delle Isole dei Principi (Adalar, Istanbul).',
+        details: [
+          'In questo dipinto esploro il dialogo tra luce, colore e spazio per evocare la quiete di un porto sul mare.',
+          'Mi sono ispirata alla pittura dell’artista giapponese Masaaki Miyasako, in particolare alla delicatezza con cui modula luci e ombre. Mi ha affascinata anche l’estetica dell’Urazai-shiki, una tecnica pittorica tradizionale giapponese che dona ai colori profondità e una luminosità soffusa.',
+        ],
+      },
       borgo: { title: 'Borgo, Italia', desc: "Un borgo collinare sotto un cielo notturno vorticoso, dove la luce italiana incontra l'energia dell'acrilico." },
       'moms-image': { title: 'Ritratto della mamma', desc: 'Un ritratto d’interni ricco di motivi in tempera, pennarello e acrilico.' },
       camogli: { title: 'Camogli, Liguria', desc: 'Il porto pastello della costa ligure, incorniciato e dipinto a olio.' },

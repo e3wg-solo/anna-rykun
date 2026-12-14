@@ -148,6 +148,8 @@ export const en: Dict = {
       graphite: 'Graphite',
       digital: 'Digital',
     },
+    cm: 'cm',
+    aboutPainting: 'About the painting',
     mediumLabels: {
       oil: 'Oil on canvas',
       acrylic: 'Acrylic',
@@ -172,6 +174,14 @@ export const en: Dict = {
     items: {
       florence: { title: 'Gorgeous Florence', desc: 'The Duomo glowing through Tuscan haze — warm oil on canvas, 50 × 50 cm.' },
       'eastern-fairy-tale': { title: 'Oriental Fairytale', desc: 'Oil on canvas, 100 × 80 cm.' },
+      'turquoise-reverie': {
+        title: 'Turquoise Reverie',
+        desc: 'A seascape looking towards the Princes’ Islands (Adalar, Istanbul).',
+        details: [
+          'In this painting, I explore the interplay of light, colour and space to convey the atmosphere of a quiet harbour.',
+          'I drew inspiration from the paintings of Japanese artist Masaaki Miyasako, particularly his delicate handling of light and shadow. Another influence was Urazai-shiki, a traditional Japanese painting technique that gives colours depth and a soft glow.',
+        ],
+      },
       borgo: { title: 'Borgo, Italy', desc: 'A hillside village beneath a swirling night sky, where Italian light meets acrylic energy.' },
       'moms-image': { title: "Mom's Image", desc: 'A patterned interior portrait in tempera, marker and acrylic.' },
       camogli: { title: 'Camogli, Liguria', desc: 'The pastel harbour of the Ligurian coast, framed and painted in oil.' },
@@ -430,9 +440,11 @@ export type Dict = {
     title: string
     lead: string
     filters: Record<'all' | 'oil' | 'acrylic' | 'mixed' | 'graphite' | 'digital', string>
+    cm: string
+    aboutPainting: string
     mediumLabels: Record<'oil' | 'acrylic' | 'mixed' | 'graphite' | 'digital', string>
     groups: Record<'landscapes' | 'figurative' | 'graphic', { title: string; lead: string }>
-    items: Record<string, { title: string; desc: string }>
+    items: Record<string, { title: string; desc: string; details?: string[] }>
     open: string
     close: string
     prev: string

@@ -229,7 +229,7 @@ export function Lightbox({ item, onClose }: { item: LightboxItem; onClose: () =>
         className="relative z-20 max-h-[42dvh] shrink-0 overflow-y-auto overscroll-contain bg-ink/95 px-5 pb-5 pt-4 backdrop-blur-md sm:max-h-[34dvh] sm:px-8 sm:pb-6 sm:pt-5"
       >
         <div className="mx-auto max-w-3xl text-center">
-          {item.subtitle && <p className="eyebrow mb-2 text-accent-soft">{item.subtitle}</p>}
+          {item.subtitle && <p className="eyebrow mb-2 text-balance text-accent-soft">{item.subtitle}</p>}
           {item.title && (
             <h3 className="text-balance font-display text-2xl text-cream sm:text-3xl">{item.title}</h3>
           )}
@@ -273,7 +273,12 @@ export function Lightbox({ item, onClose }: { item: LightboxItem; onClose: () =>
           )}
 
           {(item.details?.length || item.role) && (
-            <details className="group mx-auto mt-5 max-w-[68ch] border-t border-cream/15 pt-4 text-start">
+            <details
+              className="group mx-auto mt-2 max-w-[68ch] border-t border-cream/15 pt-2 text-start"
+              onToggle={(event) => {
+                if (event.currentTarget.open) event.currentTarget.scrollIntoView({ block: 'start' })
+              }}
+            >
               <summary className="cursor-pointer list-none font-mono-ui text-xs uppercase tracking-[0.16em] text-accent-soft marker:content-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent-soft">
                 <span className="inline-flex items-center gap-2">
                   <span className="text-lg leading-none transition-transform duration-200 group-open:rotate-45">+</span>
