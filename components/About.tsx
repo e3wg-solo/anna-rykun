@@ -1,8 +1,9 @@
 'use client'
 
+import Image from 'next/image'
 import { motion } from 'framer-motion'
 import { useI18n } from '../i18n'
-import { PORTRAIT } from '../data/content'
+import { HERO_PORTRAIT, imgDims } from '../data/content'
 import { EASE, viewportOnce } from '../lib/motion'
 import { Reveal } from './ui/Reveal'
 
@@ -46,12 +47,12 @@ export function About() {
 
           <Reveal delay={0.08} className="sm:col-span-1 lg:col-span-7">
             <div className="overflow-hidden rounded-[1.75rem] bg-paper-3">
-              <img
-                src={PORTRAIT}
+              <Image
+                src={HERO_PORTRAIT}
                 alt=""
-                width={903}
-                height={1024}
-                className="img-outline aspect-[5/4] w-full object-cover object-[center_20%] grayscale"
+                {...imgDims(HERO_PORTRAIT)}
+                sizes="(min-width: 1400px) 435px, (min-width: 1024px) 32vw, (min-width: 640px) 46vw, 90vw"
+                className="img-outline aspect-[5/4] h-auto w-full object-cover object-[center_15%]"
               />
             </div>
           </Reveal>
