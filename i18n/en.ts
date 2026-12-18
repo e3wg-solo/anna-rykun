@@ -1,3 +1,5 @@
+import type { WorkGroupKey } from '../data/content'
+
 export const en: Dict = {
   code: 'en',
   langName: 'English',
@@ -16,18 +18,16 @@ export const en: Dict = {
   },
 
   hero: {
-    eyebrow: 'Art Educator · Visual Artist',
-    greeting: 'Hello',
+    eyebrow: 'Visual artist',
     name: 'Anna Rykun',
-    role: 'Art Educator',
+    membership: 'Member of the Creative Union of Artists of Russia (CUAR)',
     titleA: 'Art as a language of',
     titleB: 'seeing & thinking',
     intro:
-      "I'm Anna — an art educator and visual artist. I paint in oil and acrylic, and I teach people to observe closely, ask questions, and express ideas through images.",
+      'I paint landscapes and portraits in oil and acrylic. In the classroom, I teach students to look closely and express their ideas through drawing and painting.',
     ctaWork: 'View selected work',
-    ctaContact: 'Start a conversation',
     scroll: 'Scroll',
-    availability: 'Open to teaching, commissions & collaborations',
+    availability: 'Open to commissions, collaborations & teaching',
     stats: [
       { value: '3+', label: 'Years teaching' },
       { value: '1st', label: 'FERADIZ 2025' },
@@ -41,7 +41,7 @@ export const en: Dict = {
     eyebrow: 'About me',
     title: 'A painter who teaches, a teacher who paints',
     passion: 'Art has always been more than a subject — it is how I teach people to see, think, and speak.',
-    p1: 'I am an art educator and visual artist, passionate about helping people discover their creative voice through both traditional and contemporary forms of visual expression.',
+    p1: 'As a visual artist and art educator, I help students find their own way of working, from drawing by hand to making digital images.',
     p2: "I hold a five-year Bachelor's degree in Education (Fine Arts & English), combining strong academic training with over three years of practical teaching experience. Alongside my pedagogical work, I paint in oil and acrylic, exploring light, form, and emotional perception.",
     p3: 'My work is rooted in education but extends far beyond the classroom. I am interested in how art shapes perception, influences thinking, and becomes part of everyday life and contemporary culture.',
     p4: 'With a background in fine arts, teacher education, language learning, and CLIL methodology, I aim to make art a bridge between creativity, communication, and real-world experience — especially where it meets media, publishing, and fashion.',
@@ -138,8 +138,8 @@ export const en: Dict = {
 
   work: {
     eyebrow: 'Selected work',
-    title: 'Paintings & studies',
-    lead: 'Oil, acrylic and mixed-media works inspired by nature, urban rhythm and emotional states — alongside academic studies in graphite.',
+    title: 'Paintings & drawings',
+    lead: 'Browse the collection by subject or filter by medium.',
     filters: {
       all: 'All',
       oil: 'Oil',
@@ -158,18 +158,10 @@ export const en: Dict = {
       digital: 'Hand + digital',
     },
     groups: {
-      landscapes: {
-        title: 'Landscapes & place',
-        lead: 'Architecture and open air, moving from saturated blue into softer Tuscan light.',
-      },
-      figurative: {
-        title: 'Figurative narratives',
-        lead: 'Portrait, cinema and digital image-making gathered as one distinct sequence.',
-      },
-      graphic: {
-        title: 'Graphic & academic studies',
-        lead: 'Illustration and observational drawing presented separately from the paintings.',
-      },
+      landscapes: 'Landscapes',
+      portraits: 'Portraits',
+      illustrations: 'Illustrations',
+      academic: 'Academic drawing',
     },
     items: {
       florence: { title: 'Gorgeous Florence', desc: 'The Duomo glowing through Tuscan haze — warm oil on canvas, 50 × 50 cm.' },
@@ -306,7 +298,7 @@ export const en: Dict = {
     exhibitions: {
       name: 'Student Exhibitions',
       year: '2023 – 2025',
-      body: 'Curated two annual student exhibitions and art clubs spanning painting, sculpture and digital media. Several participants went on to win regional and national awards.',
+      body: 'Curated three annual student exhibitions and ran art clubs in painting, sculpture and digital media. Several participants went on to win regional and national awards.',
       stat: '85%',
       statLabel: 'of participants entered regional & national contests',
     },
@@ -315,21 +307,31 @@ export const en: Dict = {
   teaching: {
     eyebrow: 'In the classroom',
     title: 'Where the learning happens',
-    lead: 'Student work from lessons across Key Stages 1–3 — evidence of curiosity, technique, and growing confidence.',
+    lead: 'A selection of drawings and paintings from my students across Key Stages 1–4.',
     stats: [
       { value: '3+', label: 'Years teaching' },
-      { value: 'KS1–KS3', label: 'Ages 4 to 14' },
-      { value: '2', label: 'Annual exhibitions curated' },
+      { value: 'KS1–KS4', label: 'Key stages taught' },
+      { value: '3', label: 'Annual exhibitions curated' },
       { value: '85%', label: 'Entered art contests' },
     ],
-    galleryNote: 'Selected student works, ages 4–14',
+    galleryNote: 'Student gallery',
   },
 
   recognition: {
     eyebrow: 'Recognition',
     title: 'Certificates & awards',
-    lead: 'Professional records, competition results, and qualifications.',
+    lead: 'Professional memberships, qualifications and competition results.',
     items: {
+      cuar: {
+        title: 'Creative Union of Artists of Russia (CUAR)',
+        body: 'Membership card · Graphic Arts Department.',
+        year: '2026',
+      },
+      'inside-lvmh': {
+        title: 'INSIDE LVMH Certificate',
+        body: 'Track 2 · Creation & Branding, Retail & Client Experience.',
+        year: '2026',
+      },
       'ba-diploma': {
         title: 'European Diploma Supplement — BA',
         body: 'Bachelor’s degree in Pedagogical Education, specialising in Fine Arts and English Language · 300 credits. Includes the full academic transcript — 56 subjects, internships and the final state attestation, overall classification excellent.',
@@ -374,7 +376,7 @@ export const en: Dict = {
   },
 
   footer: {
-    tagline: 'Art educator & visual artist. Painting, teaching, and creative projects.',
+    tagline: 'Visual artist. Painting, illustration, fashion and teaching.',
     rights: 'All rights reserved.',
     backTop: 'Back to top',
     built: 'Designed as a living portfolio.',
@@ -389,14 +391,12 @@ export type Dict = {
   nav: Record<'about' | 'work' | 'fashion' | 'projects' | 'teaching' | 'recognition' | 'contact' | 'menu' | 'close', string>
   hero: {
     eyebrow: string
-    greeting: string
     name: string
-    role: string
+    membership: string
     titleA: string
     titleB: string
     intro: string
     ctaWork: string
-    ctaContact: string
     scroll: string
     availability: string
     stats: { value: string; label: string }[]
@@ -444,7 +444,7 @@ export type Dict = {
     cm: string
     aboutPainting: string
     mediumLabels: Record<'oil' | 'acrylic' | 'mixed' | 'graphite' | 'digital', string>
-    groups: Record<'landscapes' | 'figurative' | 'graphic', { title: string; lead: string }>
+    groups: Record<WorkGroupKey, string>
     items: Record<string, { title: string; desc: string; details?: string[] }>
     open: string
     close: string

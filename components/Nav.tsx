@@ -70,7 +70,7 @@ export function Nav() {
             <span className="grid h-9 w-9 place-items-center rounded-full bg-ink text-cream transition-transform duration-300 ease-[cubic-bezier(0.2,0,0,1)] group-hover:rotate-[12deg]">
               <span className="font-display text-sm italic leading-none text-accent">AR</span>
             </span>
-            <span className="hidden sm:inline">Anna Rykun</span>
+            <span className="hidden whitespace-nowrap sm:inline lg:hidden xl:inline">Anna Rykun</span>
           </button>
 
           <div className="hidden items-center gap-1 lg:flex">

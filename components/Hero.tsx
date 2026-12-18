@@ -1,9 +1,10 @@
 'use client'
 
+import Image from 'next/image'
 import { motion, useReducedMotion, useMotionValue, useSpring } from 'framer-motion'
-import { ArrowRight, ArrowDown } from '@phosphor-icons/react'
+import { ArrowRight, ArrowDown, ArrowDownRight } from '@phosphor-icons/react'
 import { useI18n } from '../i18n'
-import { PORTRAIT } from '../data/content'
+import { HERO_PORTRAIT, imgDims } from '../data/content'
 import { EASE } from '../lib/motion'
 import { scrollToId } from '../lib/utils'
 
@@ -25,15 +26,14 @@ export function Hero() {
   }
 
   return (
-    <section id="top" className="relative min-h-[100dvh]">
-      <div className="mx-auto flex min-h-[100dvh] max-w-[1400px] flex-col justify-start px-5 pt-24 pb-14 sm:px-8 lg:pt-28 lg:pb-16">
-        <div className="grid items-start gap-8 lg:grid-cols-2 lg:gap-16 xl:gap-20">
-          {/* Copy */}
+    <section id="top" className="relative bg-gradient-to-b from-[#f4f0eb] to-paper">
+      <div className="mx-auto max-w-[1400px] px-5 pt-24 pb-14 sm:px-8 md:pt-28 lg:py-32">
+        <div className="grid gap-6 md:grid-cols-2 md:gap-x-10 lg:gap-x-16 xl:gap-x-20">
           <motion.div
             variants={parent}
             initial="hidden"
             animate="show"
-            className="min-w-0"
+            className="min-w-0 self-end"
           >
             <motion.p variants={child} className="eyebrow text-ink-soft">
               {t.hero.eyebrow}
@@ -41,32 +41,34 @@ export function Hero() {
 
             <motion.h1
               variants={child}
-              className="mt-4 text-balance font-display tracking-tighter text-ink"
-              style={{ fontSize: 'clamp(3rem, 11vw, 6.5rem)', lineHeight: 0.95 }}
+              className="mt-3 font-display text-[clamp(2.7rem,13vw,5rem)] leading-none tracking-[-0.055em] text-ink md:text-[clamp(3rem,7.1vw,6.5rem)] rtl:mt-6 rtl:tracking-normal"
             >
-              {t.hero.greeting}
+              {t.hero.name}<span className="text-accent">.</span>
             </motion.h1>
 
+            <motion.a
+              variants={child}
+              href="#certificate-cuar"
+              className="mt-4 inline-block max-w-[34ch] text-balance font-display text-xl leading-tight tracking-tight text-ink transition-colors hover:text-accent-deep focus-visible:outline-accent md:text-[clamp(1.25rem,2vw,1.75rem)]"
+            >
+              {t.hero.membership}
+              <ArrowDownRight aria-hidden className="ms-1 inline-block align-baseline text-[.7em] text-accent rtl:-scale-x-100" />
+            </motion.a>
+          </motion.div>
+
+          <motion.div variants={parent} initial="hidden" animate="show" className="order-last min-w-0 md:order-none md:row-start-2">
             <motion.p
               variants={child}
-              className="mt-2 text-balance font-display text-[clamp(1.5rem,3.8vw,2.5rem)] leading-[1.1] tracking-tight text-ink"
+              className="max-w-[44ch] text-pretty text-base leading-relaxed text-ink-soft sm:text-lg"
             >
-              {t.hero.role}
-              <span className="text-accent">.</span>
+              {t.hero.intro}
             </motion.p>
 
-            <motion.p
-              variants={child}
-              className="mt-5 max-w-[42ch] text-pretty text-base leading-relaxed text-ink-soft sm:text-lg"
-            >
-              <span className="font-medium text-ink">{t.hero.name}.</span> {t.hero.intro}
-            </motion.p>
-
-            <motion.div variants={child} className="mt-8 flex flex-wrap items-center gap-3">
+            <motion.div variants={child} className="mt-6 flex flex-wrap items-center gap-3">
               <button
                 type="button"
                 onClick={() => scrollToId('work')}
-                className="pressable group inline-flex min-h-11 items-center gap-2 rounded-full bg-ink py-3 ps-6 pe-3.5 text-sm font-medium text-cream hover:bg-accent"
+                className="pressable group inline-flex min-h-11 items-center gap-2 rounded-full bg-ink py-3 ps-5 pe-3 text-sm font-medium text-cream hover:bg-accent"
               >
                 {t.hero.ctaWork}
                 <span className="grid h-8 w-8 place-items-center rounded-full bg-cream/10">
@@ -83,7 +85,7 @@ export function Hero() {
                 onClick={() => scrollToId('contact')}
                 className="pressable inline-flex min-h-11 items-center rounded-full border border-line-strong px-5 py-3 text-sm font-medium text-ink hover:border-ink"
               >
-                {t.hero.ctaContact}
+                {t.nav.contact}
               </button>
             </motion.div>
 
@@ -108,9 +110,9 @@ export function Hero() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.85, ease: EASE, delay: 0.15 }}
-            className="min-w-0"
+            className="min-w-0 self-center md:col-start-2 md:row-span-2 md:row-start-1"
           >
-            <div className="mx-auto w-full max-w-[20rem] sm:max-w-[24rem] lg:ms-auto lg:me-0 lg:max-w-none">
+            <div className="mx-auto w-full max-w-[34rem] md:me-0">
               <motion.div
                 className="portrait-frame rounded-[1.75rem] bg-paper-2 p-2 shadow-frame sm:rounded-[2rem] sm:p-2.5"
                 style={{ transformPerspective: 1200, rotateX, rotateY }}
@@ -123,17 +125,18 @@ export function Hero() {
                 onPointerLeave={() => { tx.set(0); ty.set(0) }}
               >
                 <div className="overflow-hidden rounded-[1.25rem] sm:rounded-[1.375rem]">
-                  <img
-                    src={PORTRAIT}
+                  <Image
+                    src={HERO_PORTRAIT}
                     alt="Anna Rykun"
-                    width={903}
-                    height={1024}
-                    className="img-outline aspect-[4/5] w-full object-cover"
+                    {...imgDims(HERO_PORTRAIT)}
+                    preload
+                    sizes="(min-width: 1200px) 524px, (min-width: 768px) 44vw, 90vw"
+                    className="img-outline aspect-[6/5] h-auto w-full object-cover object-[center_15%] md:aspect-[4/5] md:max-h-[max(27rem,68svh)]"
                   />
                 </div>
               </motion.div>
 
-              <div className="mt-4 flex items-center justify-between gap-4">
+              <div className="mt-4 hidden items-center justify-between gap-4 md:flex">
                 <p className="max-w-[28ch] text-pretty text-sm leading-relaxed text-ink-soft">
                   {t.hero.titleA}{' '}
                   <span className="italic text-accent">{t.hero.titleB}</span>
@@ -157,7 +160,7 @@ export function Hero() {
           </motion.div>
         </div>
 
-        <p className="mt-10 hidden text-sm text-ink-faint lg:block">{t.hero.availability}</p>
+        <p className="mt-8 hidden text-sm text-ink-soft lg:block">{t.hero.availability}</p>
       </div>
     </section>
   )

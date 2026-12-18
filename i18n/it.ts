@@ -18,18 +18,16 @@ export const it: Dict = {
   },
 
   hero: {
-    eyebrow: "Educatrice d'arte · Artista visiva",
-    greeting: 'Ciao',
+    eyebrow: 'Artista visiva',
     name: 'Anna Rykun',
-    role: "Educatrice d'arte",
+    membership: 'Membro dell’Unione creativa degli artisti della Russia (CUAR)',
     titleA: "L'arte come linguaggio del",
     titleB: 'vedere e pensare',
     intro:
-      "Sono Anna — educatrice d'arte e artista visiva. Dipingo a olio e acrilico e insegno a osservare con attenzione, porre domande ed esprimere idee attraverso le immagini.",
+      'Dipingo paesaggi e ritratti a olio e acrilico. In classe insegno a osservare con attenzione e a esprimere le proprie idee attraverso il disegno e la pittura.',
     ctaWork: 'Guarda le opere',
-    ctaContact: 'Iniziamo a parlare',
     scroll: 'Scorri',
-    availability: 'Disponibile per insegnamento, commissioni e collaborazioni',
+    availability: 'Disponibile per commissioni, collaborazioni e insegnamento',
     stats: [
       { value: '3+', label: 'Anni di insegnamento' },
       { value: '1ª', label: 'FERADIZ 2025' },
@@ -43,7 +41,7 @@ export const it: Dict = {
     eyebrow: 'Chi sono',
     title: 'Una pittrice che insegna, un’insegnante che dipinge',
     passion: "L'arte è sempre stata più di una materia — è il modo in cui insegno a vedere, pensare e parlare.",
-    p1: "Sono un'educatrice d'arte e artista visiva, appassionata nell'aiutare le persone a scoprire la propria voce creativa attraverso forme di espressione visiva tradizionali e contemporanee.",
+    p1: 'Come artista visiva ed educatrice, aiuto gli studenti a trovare il proprio modo di esprimersi, dal disegno a mano alle immagini digitali.',
     p2: "Ho una laurea quinquennale in Scienze della Formazione (Belle Arti e Inglese), che unisce una solida preparazione accademica a oltre tre anni di esperienza didattica. Accanto al lavoro pedagogico, dipingo a olio e acrilico, esplorando la luce, la forma e la percezione emotiva.",
     p3: "Il mio lavoro nasce dall'educazione ma va ben oltre l'aula. Mi interessa come l'arte modelli la percezione, influenzi il pensiero e diventi parte della vita quotidiana e della cultura contemporanea.",
     p4: "Con una formazione in belle arti, didattica, apprendimento delle lingue e metodologia CLIL, cerco di fare dell'arte un ponte tra creatività, comunicazione ed esperienza reale — soprattutto dove incontra media, editoria e moda.",
@@ -140,8 +138,8 @@ export const it: Dict = {
 
   work: {
     eyebrow: 'Opere scelte',
-    title: 'Dipinti e studi',
-    lead: "Opere a olio, acrilico e tecnica mista ispirate alla natura, al ritmo urbano e agli stati d'animo — accanto a studi accademici a grafite.",
+    title: 'Dipinti e disegni',
+    lead: 'Esplora le opere per soggetto o filtra per tecnica.',
     filters: {
       all: 'Tutte',
       oil: 'Olio',
@@ -160,18 +158,10 @@ export const it: Dict = {
       digital: 'Mano + digitale',
     },
     groups: {
-      landscapes: {
-        title: 'Paesaggi e luoghi',
-        lead: 'Architettura e spazi aperti, dal blu saturo alla luce più morbida della Toscana.',
-      },
-      figurative: {
-        title: 'Narrazioni figurative',
-        lead: 'Ritratto, cinema e immagine digitale riuniti in una sequenza distinta.',
-      },
-      graphic: {
-        title: 'Grafica e studi accademici',
-        lead: 'Illustrazione e disegno dal vero presentati separatamente dalla pittura.',
-      },
+      landscapes: 'Paesaggi',
+      portraits: 'Ritratti',
+      illustrations: 'Illustrazioni',
+      academic: 'Disegno accademico',
     },
     items: {
       florence: { title: 'Splendida Firenze', desc: 'Il Duomo che brilla nella foschia toscana — olio caldo su tela, 50 × 50 cm.' },
@@ -308,7 +298,7 @@ export const it: Dict = {
     exhibitions: {
       name: 'Mostre degli studenti',
       year: '2023 – 2025',
-      body: 'Ho curato due mostre annuali e club d’arte tra pittura, scultura e media digitali. Diversi partecipanti hanno poi vinto premi regionali e nazionali.',
+      body: 'Ho curato tre mostre annuali degli studenti e organizzato laboratori di pittura, scultura e arte digitale. Diversi partecipanti hanno poi vinto premi regionali e nazionali.',
       stat: '85%',
       statLabel: 'dei partecipanti ha preso parte a concorsi regionali e nazionali',
     },
@@ -317,21 +307,31 @@ export const it: Dict = {
   teaching: {
     eyebrow: 'In aula',
     title: 'Dove avviene l’apprendimento',
-    lead: "Lavori degli studenti dalle lezioni dei Key Stage 1–3 — testimonianza di curiosità, tecnica e fiducia crescente.",
+    lead: 'Una selezione di disegni e dipinti dei miei studenti dal Key Stage 1 al Key Stage 4.',
     stats: [
       { value: '3+', label: 'Anni di insegnamento' },
-      { value: 'KS1–KS3', label: 'Dai 4 ai 14 anni' },
-      { value: '2', label: 'Mostre annuali curate' },
+      { value: 'KS1–KS4', label: 'Livelli di insegnamento' },
+      { value: '3', label: 'Mostre annuali curate' },
       { value: '85%', label: 'Iscritti a concorsi d’arte' },
     ],
-    galleryNote: 'Lavori scelti degli studenti, 4–14 anni',
+    galleryNote: 'Galleria degli studenti',
   },
 
   recognition: {
     eyebrow: 'Riconoscimenti',
     title: 'Certificati e premi',
-    lead: 'Documenti professionali, risultati di concorsi e qualifiche.',
+    lead: 'Associazioni professionali, qualifiche e risultati dei concorsi.',
     items: {
+      cuar: {
+        title: 'Unione creativa degli artisti della Russia (CUAR)',
+        body: 'Tessera associativa · Sezione di grafica.',
+        year: '2026',
+      },
+      'inside-lvmh': {
+        title: 'Certificato INSIDE LVMH',
+        body: 'Percorso 2 · Creazione e branding, vendita al dettaglio ed esperienza del cliente.',
+        year: '2026',
+      },
       'ba-diploma': {
         title: 'Supplemento europeo al diploma — Laurea',
         body: 'Laurea in Scienze dell’educazione, con specializzazione in Belle Arti e Lingua inglese · 300 crediti. Include il transcript accademico completo — 56 esami, tirocini e prova finale, valutazione complessiva «eccellente».',
@@ -376,7 +376,7 @@ export const it: Dict = {
   },
 
   footer: {
-    tagline: "Educatrice d'arte e artista visiva. Pittura, insegnamento e progetti creativi.",
+    tagline: 'Artista visiva. Pittura, illustrazione, moda e insegnamento.',
     rights: 'Tutti i diritti riservati.',
     backTop: 'Torna su',
     built: 'Pensato come un portfolio vivo.',

@@ -143,6 +143,14 @@
     ]
   },
   "certificates": {
+    "cuar": [
+      "/certificates/cuar.jpg",
+      "/certificates/cuar.pdf"
+    ],
+    "inside-lvmh": [
+      "/certificates/inside-lvmh.jpg",
+      "/certificates/inside-lvmh.pdf"
+    ],
     "ba-diploma": [
       "/certificates/ba-diploma-supplement-preview.jpg",
       "/certificates/ba-diploma-scores-1.jpg",
@@ -169,5 +177,6 @@
       "/certificates/safeguarding-2.pdf"
     ]
   },
-  "portrait": "/portrait.jpg"
+  "portrait": "/portrait.jpg",
+  "heroPortrait": "/anna-rykun.jpg"
 }

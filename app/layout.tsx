@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from 'next'
 import { Fraunces, Outfit, JetBrains_Mono, Amiri, IBM_Plex_Sans_Arabic } from 'next/font/google'
+import { HERO_PORTRAIT } from '../data/content'
 import './globals.css'
 
 const fraunces = Fraunces({
@@ -37,9 +38,9 @@ const plexArabic = IBM_Plex_Sans_Arabic({
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://annarykun.art'),
-  title: 'Anna Rykun — Visual Artist, Art Educator & Fashion Art Director',
+  title: 'Anna Rykun — Visual Artist & Fashion Art Director',
   description:
-    'Portfolio of Anna Rykun — visual artist, art educator and fashion art director working across fine art, visual storytelling, colour, styling and creative education.',
+    'Anna Rykun is a visual artist and member of the Creative Union of Artists of Russia (CUAR). Explore her paintings, illustrations, fashion art direction and teaching projects.',
   keywords: [
     'Anna Rykun',
     'art educator',
@@ -58,7 +59,7 @@ export const metadata: Metadata = {
     description:
       'Fine art, fashion visual storytelling, art direction, creative education and award-winning painting.',
     type: 'website',
-    images: ['/portrait.jpg'],
+    images: [HERO_PORTRAIT],
   },
   icons: { icon: '/favicon.svg' },
 }

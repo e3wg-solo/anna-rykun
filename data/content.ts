@@ -24,7 +24,7 @@ const academic = media.academic as Record<string, string[]>
 const certs = media.certificates as Record<string, string[]>
 const fashion = media.fashion as Record<string, string[]>
 
-export type WorkGroupKey = 'landscapes' | 'figurative' | 'graphic'
+export type WorkGroupKey = 'landscapes' | 'portraits' | 'illustrations' | 'academic'
 
 export interface WorkGroup {
   key: WorkGroupKey
@@ -47,10 +47,6 @@ export const WORK_GROUPS: WorkGroup[] = [
         sizeCm: [100, 80],
         featured: true,
       },
-      { slug: 'georgia', images: [works.georgia[1], works.georgia[2]], medium: 'oil', featured: true },
-      { slug: 'camogli', images: [works.camogli[1]], medium: 'oil' },
-      { slug: 'florence', images: works.florence.slice(0, 3), medium: 'oil', sizeCm: [50, 50] },
-      { slug: 'cranes', images: works.cranes.slice(0, 2), medium: 'acrylic' },
       {
         slug: 'turquoise-reverie',
         images: works['turquoise-reverie'],
@@ -58,10 +54,14 @@ export const WORK_GROUPS: WorkGroup[] = [
         year: 2026,
         sizeCm: [75, 80],
       },
+      { slug: 'georgia', images: [works.georgia[1], works.georgia[2]], medium: 'oil', featured: true },
+      { slug: 'camogli', images: [works.camogli[1]], medium: 'oil' },
+      { slug: 'florence', images: works.florence.slice(0, 3), medium: 'oil', sizeCm: [50, 50] },
+      { slug: 'cranes', images: works.cranes.slice(0, 2), medium: 'acrylic' },
     ],
   },
   {
-    key: 'figurative',
+    key: 'portraits',
     items: [
       { slug: 'fast-furious', images: [works['fast-furious'][1]], medium: 'acrylic', sizeCm: [80, 60] },
       { slug: 'kobe-bryant', images: works['kobe-bryant'], medium: 'digital' },
@@ -69,10 +69,15 @@ export const WORK_GROUPS: WorkGroup[] = [
     ],
   },
   {
-    key: 'graphic',
+    key: 'illustrations',
     items: [
-      { slug: 'alice', images: works.alice, medium: 'mixed' },
+      { slug: 'alice', images: [works.alice[2], works.alice[1], works.alice[0]], medium: 'mixed' },
       { slug: 'caucasian-tapestry', images: works['caucasian-tapestry'], medium: 'mixed' },
+    ],
+  },
+  {
+    key: 'academic',
+    items: [
       { slug: 'model-head', images: academic['model-head'], medium: 'graphite' },
       { slug: 'academic-works', images: academic['academic-works'], medium: 'graphite' },
       { slug: 'model-hands', images: academic['model-hands'], medium: 'graphite' },
@@ -146,23 +151,20 @@ export interface CertItem {
 }
 
 export const CERT_ITEMS: CertItem[] = [
-  {
-    slug: 'ba-diploma',
-    images: certs['ba-diploma'].filter((f) => !f.endsWith('.pdf')),
-    pdfs: certs['ba-diploma'].filter((f) => f.endsWith('.pdf')),
-  },
-  { slug: 'feradiz', images: certs.feradiz, pdfs: [] },
-  { slug: 'professional-orientation', images: certs['professional-orientation'], pdfs: [] },
-  { slug: 'italian', images: certs.italian, pdfs: [] },
-  { slug: 'employment-record', images: certs['employment-record'], pdfs: [] },
-  { slug: 'safeguarding', images: [], pdfs: certs.safeguarding },
-]
+  'cuar', 'inside-lvmh', 'ba-diploma', 'feradiz',
+  'professional-orientation', 'italian', 'employment-record', 'safeguarding',
+].map((slug) => ({
+  slug,
+  images: certs[slug].filter((file) => !file.endsWith('.pdf')),
+  pdfs: certs[slug].filter((file) => file.endsWith('.pdf')),
+}))
 
 /** Colour system behind the fashion work — used as the section 05 backdrop. */
 export const COLOUR_SYSTEM: string = fashion['colour-system'][0]
 
 export const STUDENTS: string[] = media.students
 export const PORTRAIT: string = media.portrait
+export const HERO_PORTRAIT: string = media.heroPortrait
 export const ETA_DESKTOP: string[] = media.projects['english-through-art']
 export const ETA_MOBILE: string[] = media.projects['english-through-art-mobile']
 

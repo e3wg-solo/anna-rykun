@@ -2,7 +2,7 @@
 
 import Image from 'next/image'
 import { AnimatePresence, motion } from 'framer-motion'
-import { ArrowLeft, ArrowRight, ArrowUpRight, Stack } from '@phosphor-icons/react'
+import { ArrowUpRight, Stack } from '@phosphor-icons/react'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useI18n } from '../i18n'
 import type { Dict } from '../i18n/en'
@@ -11,6 +11,7 @@ import type { Medium, WorkGroup, WorkItem } from '../data/content'
 import { EASE, SPRING } from '../lib/motion'
 import { cn } from '../lib/utils'
 import { SectionHeading } from './ui/SectionHeading'
+import { RailButtons } from './ui/RailButtons'
 import { Lightbox } from './Lightbox'
 import type { LightboxItem } from './Lightbox'
 
@@ -105,33 +106,18 @@ export function Gallery() {
           animate="show"
           variants={{ hidden: {}, show: { transition: { staggerChildren: 0.08 } } }}
         >
-          {visibleGroups.map((group) => {
-            const groupMeta = t.work.groups[group.key]
-            return (
-              <motion.section
-                key={group.key}
-                aria-labelledby={`work-group-${group.key}`}
-                variants={{
-                  hidden: { opacity: 0, y: 24 },
-                  show: { opacity: 1, y: 0, transition: { duration: 0.65, ease: EASE } },
-                }}
-              >
-                <div className="grid gap-4 border-t border-line-strong pt-5 sm:grid-cols-12 sm:items-start">
-                  <div className="sm:col-span-5">
-                    <p className="font-mono-ui text-xs text-accent">{String(WORK_GROUPS.findIndex((item) => item.key === group.key) + 1).padStart(2, '0')}</p>
-                    <h3 id={`work-group-${group.key}`} className="mt-2 font-display text-3xl leading-none text-ink sm:text-4xl">
-                      {groupMeta.title}
-                    </h3>
-                  </div>
-                  <p className="max-w-[52ch] text-pretty text-sm leading-relaxed text-ink-soft sm:col-span-7 sm:justify-self-end sm:text-base">
-                    {groupMeta.lead}
-                  </p>
-                </div>
-
-                <WorkCarousel group={group} onOpen={openWork} />
-              </motion.section>
-            )
-          })}
+          {visibleGroups.map((group) => (
+            <motion.section
+              key={group.key}
+              aria-labelledby={`work-group-${group.key}`}
+              variants={{
+                hidden: { opacity: 0, y: 24 },
+                show: { opacity: 1, y: 0, transition: { duration: 0.65, ease: EASE } },
+              }}
+            >
+              <WorkCarousel group={group} onOpen={openWork} />
+            </motion.section>
+          ))}
         </motion.div>
       </div>
 
@@ -174,8 +160,9 @@ function WorkCarousel({ group, onOpen }: {
     }
     const measure = () => {
       step = stride(node)
-      const visible = node.children[0].getBoundingClientRect().width <= node.clientWidth / 2 ? 2 : 1
-      setSlots(visible)
+      const fits = node.scrollWidth <= node.clientWidth
+      const twoColumns = node.children[0].getBoundingClientRect().width <= node.clientWidth / 2
+      setSlots(fits ? node.children.length : twoColumns ? 2 : 1)
       update()
     }
     const observer = new ResizeObserver(measure)
@@ -198,7 +185,7 @@ function WorkCarousel({ group, onOpen }: {
 
   return (
     <div
-      className="work-carousel"
+      className="work-carousel border-t border-line-strong pt-5"
       role="group"
       aria-labelledby={`work-group-${group.key}`}
       onKeyDown={e => {
@@ -220,38 +207,36 @@ function WorkCarousel({ group, onOpen }: {
         } else go(next)
       }}
     >
-      {total > 1 && (
-        <div className="rail-tools">
-          <span role="status" aria-atomic="true" className="rail-count font-mono-ui">
-            <bdi dir="ltr">{range}</bdi> {t.work.of} {number.format(total)}
-          </span>
-          <div className="rail-progress" aria-hidden="true">
-            {group.items.map((item, i) => (
-              <span key={item.slug} data-visible={i >= start && i < end} />
-            ))}
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h3 id={`work-group-${group.key}`} className="font-display text-[1.65rem] leading-tight tracking-tight text-ink sm:text-4xl">
+          {t.work.groups[group.key]}
+        </h3>
+        {lastStart > 0 && (
+          <div className="rail-tools">
+            <span role="status" aria-atomic="true" className="rail-count font-mono-ui">
+              <bdi dir="ltr">{range}</bdi> {t.work.of} {number.format(total)}
+            </span>
+            <div className="rail-progress" aria-hidden="true">
+              {group.items.map((item, i) => (
+                <span key={item.slug} data-visible={i >= start && i < end} />
+              ))}
+            </div>
           </div>
-          <div className="rail-buttons" hidden={!lastStart}>
-            <button type="button" aria-controls={id} aria-label={t.work.prev}
-              aria-disabled={start === 0} onClick={() => go(start - 1)} className="pressable">
-              <ArrowLeft size={19} className="rtl:rotate-180" />
-            </button>
-            <button type="button" aria-controls={id} aria-label={t.work.next}
-              aria-disabled={start === lastStart} onClick={() => go(start + 1)} className="pressable">
-              <ArrowRight size={19} className="rtl:rotate-180" />
-            </button>
-          </div>
+        )}
+      </div>
+      <div className="relative">
+        <RailButtons controls={id} atStart={start === 0} atEnd={start === lastStart} onStep={delta => go(start + delta)} />
+        <div id={id} ref={rail} className="work-rail" tabIndex={-1}>
+          {group.items.map((work, i) => (
+            <WorkCard key={work.slug} work={work} index={i}
+              visible={i >= start && i < end}
+              onOpen={source => {
+                if (i < start || i >= end) go(i)
+                else onOpen(work, source)
+              }}
+            />
+          ))}
         </div>
-      )}
-      <div id={id} ref={rail} className="work-rail" tabIndex={-1}>
-        {group.items.map((work, i) => (
-          <WorkCard key={work.slug} work={work} index={i}
-            visible={i >= start && i < end}
-            onOpen={source => {
-              if (i < start || i >= end) go(i)
-              else onOpen(work, source)
-            }}
-          />
-        ))}
       </div>
     </div>
   )
